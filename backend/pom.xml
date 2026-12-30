@@ -1,0 +1,173 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.example</groupId>
+  <artifactId>orweb</artifactId>
+  <packaging>war</packaging>
+  <version>1.0-SNAPSHOT</version>
+  <name>orweb Maven Webapp</name>
+  <url>http://maven.apache.org</url>
+  <properties><!--属性-->
+    <!--        项目构建使用的编码方式-->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!--        编译java代码使用的jdk版本-->
+    <maven.compiler.source>20</maven.compiler.source>
+    <!--        你的Java项目应该运行在什么样的jdk版本-->
+    <maven.compiler.target>20</maven.compiler.target>
+    <!--        自定义全局变量(自定义的标签名即属性名，包含的东西即为属性值)，
+                用${属性名}取值，一般用来指定版本号（可能会多处使用，用来可以一改全改）-->
+    <junit.version>4.13.2</junit.version>
+  </properties>
+
+  <dependencies>
+
+
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <!--            依赖的使用范围，也就是在maven构建项目中的那些阶段起作用-->
+      <!--            默认是compile，其外还有test（只在测试阶段使用），provided-->
+      <!--            compile:编译，测试，打包，部署都需用到-->
+      <!--            provided:编译，测试用。打包，部署时，其他人会提供，
+                      例如：web应用的servlet不需要打包，部署时不需要带上，因为tomcat里有，用它的-->
+      <scope>test</scope>
+    </dependency>
+
+    <!--    导入servlet依赖（直接写，若爆红说明本地仓库里没有，
+            之后点击右上角刷新会自动下载相应文件到本地仓库指定坐标位置）-->
+    <!--        导入jar包-->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+
+    <dependency>
+      <groupId>jakarta.servlet.jsp</groupId>
+      <artifactId>jakarta.servlet.jsp-api</artifactId>
+      <version>3.1.1</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.0.33</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.mybatis</groupId>
+      <artifactId>mybatis</artifactId>
+      <version>3.5.13</version>
+    </dependency>
+
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <version>1.2.12</version>
+    </dependency>
+
+    <!--        tomcat 10后使用的jstl maven依赖-->
+    <dependency>
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>2.0.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.9.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.jcraft</groupId>
+      <artifactId>jsch</artifactId>
+      <version>0.1.55</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>6.0.10</version>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+    </dependency>
+    <!--添加jackson的依赖-->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.15.1</version>
+    </dependency>
+
+  </dependencies>
+
+  <!--配置mybatis逆向工程的插件-->
+  <!--定制构建过程-->
+  <build>
+    <!--可配置多个插件-->
+    <plugins>
+      <!--其中的一个插件：mybatis逆向工程插件-->
+      <plugin>
+        <!--插件的GAV坐标-->
+        <groupId>org.mybatis.generator</groupId>
+        <artifactId>mybatis-generator-maven-plugin</artifactId>
+        <version>1.4.1</version>
+        <!--允许覆盖-->
+        <configuration>
+          <overwrite>true</overwrite>
+        </configuration>
+        <!--插件的依赖-->
+        <dependencies>
+          <!--mysql驱动依赖-->
+          <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.0.33</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>20</source>
+          <target>20</target>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+          <!--                    <outputDirectory></outputDirectory>-->
+        </configuration>
+      </plugin>
+
+    </plugins>
+    <resources>
+      <resource>
+        <directory>src/main/java</directory>
+        <includes>
+          <include>**/*.properties</include><!-- ** mean 匹配任意层级的目录,* mean any filename-->
+          <include>**/*.xml</include>
+        </includes>
+        <!--don't start the filter,Cause '*.properties(include)' had the use-->
+        <filtering>false</filtering>
+      </resource>
+    </resources>
+    <finalName>o</finalName>
+  </build>
+</project>
