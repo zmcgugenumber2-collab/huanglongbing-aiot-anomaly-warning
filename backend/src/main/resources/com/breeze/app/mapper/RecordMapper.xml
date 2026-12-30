@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.breeze.app.mapper.RecordMapper">
+    <resultMap id="BaseResultMap" type="com.breeze.app.pojo.Record">
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="imgFlag" jdbcType="BIT" property="imgflag"/>
+        <result column="cloudSrc" jdbcType="VARCHAR" property="cloudsrc"/>
+        <result column="detectTime" jdbcType="TIMESTAMP" property="detecttime"/>
+        <result column="detectUser" jdbcType="VARCHAR" property="detectuser"/>
+        <result column="result" jdbcType="VARCHAR" property="result"/>
+    </resultMap>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        delete
+        from t_record
+        where id = #{id,jdbcType=INTEGER}
+    </delete>
+    <insert id="insert" useGeneratedKeys="true" keyColumn="id" keyProperty="id"
+            parameterType="com.breeze.app.pojo.Record">
+        insert into t_record (id, imgFlag, cloudSrc,
+                              detectTime, detectUser, result)
+        values (#{id,jdbcType=INTEGER}, #{imgflag,jdbcType=BIT}, #{cloudsrc,jdbcType=VARCHAR},
+                #{detecttime,jdbcType=TIMESTAMP}, #{detectuser,jdbcType=VARCHAR}, #{result,jdbcType=VARCHAR})
+    </insert>
+    <update id="updateByPrimaryKey" parameterType="com.breeze.app.pojo.Record">
+        update t_record
+        <set>
+            <if test="imgflag != null">imgFlag = #{imgflag,jdbcType=BIT},</if>
+            <if test="cloudsrc != null">cloudSrc = #{cloudsrc,jdbcType=VARCHAR},</if>
+            <if test="detectuser != null">detectUser = #{detectuser,jdbcType=VARCHAR},</if>
+            <if test="result != null">result = #{result,jdbcType=VARCHAR}</if>
+        </set>
+        where id = #{id,jdbcType=INTEGER}
+    </update>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        select id, imgFlag, cloudSrc, detectTime, detectUser, result
+        from t_record
+        where id = #{id,jdbcType=INTEGER}
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap" parameterType="boolean">
+        select id, imgFlag, cloudSrc, detectTime, detectUser, result
+        from t_record
+        where imgFlag = #{imgflag}
+    </select>
+</mapper>
